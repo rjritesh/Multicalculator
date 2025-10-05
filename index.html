@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Calculator Suite</title>
+      <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+ 
+</head>
+<body>
+    <!-- Animated Doodle Background -->
+    <div class="doodle-background" id="doodleBackground"></div>
+    
+    <div class="container">
+
+        <div class="tabs">
+            <button class="tab-button active" data-tab="calculator">
+                <svg class="tab-icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V4a2 2 0 00-2-2H6zM6 4h8v2H6V4zm0 4h2v2H6V8zm4 0h2v2h-2V8zm4 0h2v2h-2V8zM6 12h2v2H6v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"/>
+                </svg>
+                Calculator
+            </button>
+            <button class="tab-button" data-tab="length">
+                <svg class="tab-icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                </svg>
+                Length
+            </button>
+            <button class="tab-button" data-tab="age">
+                <svg class="tab-icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+                </svg>
+                Age
+            </button>
+            <button class="tab-button" data-tab="bmi">
+                <svg class="tab-icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                </svg>
+                BMI
+            </button>
+        </div>
+
+        <div class="calculator-content">
+            <!-- Basic Calculator -->
+            <div class="tab-content active" id="calculator-tab">
+                <div class="calc-display">
+                    <div class="calc-previous" id="calc-previous"></div>
+                    <div class="calc-current" id="calc-current">0</div>
+                </div>
+                <div class="calc-buttons">
+                    <button class="calc-btn clear" onclick="clearCalculator()">Clear</button>
+                    <button class="calc-btn operator" onclick="inputOperator('%')">%</button>
+                    <button class="calc-btn operator" onclick="inputOperator('÷')">÷</button>
+                    
+                    <button class="calc-btn number" onclick="inputNumber('7')">7</button>
+                    <button class="calc-btn number" onclick="inputNumber('8')">8</button>
+                    <button class="calc-btn number" onclick="inputNumber('9')">9</button>
+                    <button class="calc-btn operator" onclick="inputOperator('×')">×</button>
+                    
+                    <button class="calc-btn number" onclick="inputNumber('4')">4</button>
+                    <button class="calc-btn number" onclick="inputNumber('5')">5</button>
+                    <button class="calc-btn number" onclick="inputNumber('6')">6</button>
+                    <button class="calc-btn operator" onclick="inputOperator('-')">−</button>
+                    
+                    <button class="calc-btn number" onclick="inputNumber('1')">1</button>
+                    <button class="calc-btn number" onclick="inputNumber('2')">2</button>
+                    <button class="calc-btn number" onclick="inputNumber('3')">3</button>
+                    <button class="calc-btn operator" onclick="inputOperator('+')">+</button>
+                    
+                    <button class="calc-btn number zero" onclick="inputNumber('0')">0</button>
+                    <button class="calc-btn number" onclick="inputDecimal()">.</button>
+                    <button class="calc-btn equals" onclick="calculate()">=</button>
+                </div>
+            </div>
+
+            <!-- Length Converter -->
+            <div class="tab-content" id="length-tab">
+                <h2 class="result-title">Length Converter</h2>
+                <div class="converter-row">
+                    <div class="form-group">
+                        <label class="form-label">From</label>
+                        <select class="form-select" id="from-unit">
+                            <option value="meters">Meters (m)</option>
+                            <option value="kilometers">Kilometers (km)</option>
+                            <option value="centimeters">Centimeters (cm)</option>
+                            <option value="millimeters">Millimeters (mm)</option>
+                            <option value="miles">Miles (mi)</option>
+                            <option value="yards">Yards (yd)</option>
+                            <option value="feet">Feet (ft)</option>
+                            <option value="inches">Inches (in)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="form-input" id="from-value" placeholder="Enter value" oninput="convertLength()">
+                    </div>
+                </div>
+
+                <button class="swap-btn" onclick="swapUnits()" title="Swap units">
+                    <svg width="24" height="24" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                    </svg>
+                </button>
+
+                <div class="converter-row">
+                    <div class="form-group">
+                        <label class="form-label">To</label>
+                        <select class="form-select" id="to-unit">
+                            <option value="meters">Meters (m)</option>
+                            <option value="kilometers" selected>Kilometers (km)</option>
+                            <option value="centimeters">Centimeters (cm)</option>
+                            <option value="millimeters">Millimeters (mm)</option>
+                            <option value="miles">Miles (mi)</option>
+                            <option value="yards">Yards (yd)</option>
+                            <option value="feet">Feet (ft)</option>
+                            <option value="inches">Inches (in)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <div class="form-input" id="to-value">0</div>
+                    </div>
+                </div>
+
+                <div class="quick-reference">
+                    <h4>Quick Reference</h4>
+                    <div class="reference-grid">
+                        <div class="reference-item">1 m = 3.28 ft</div>
+                        <div class="reference-item">1 km = 0.62 mi</div>
+                        <div class="reference-item">1 in = 2.54 cm</div>
+                        <div class="reference-item">1 yd = 0.91 m</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Age Calculator -->
+            <div class="tab-content" id="age-tab">
+                <h2 class="result-title">Age Calculator</h2>
+                <div class="form-group">
+                    <label class="form-label">Birth Date</label>
+                    <input type="date" class="form-input" id="birth-date">
+                    <div class="error" id="age-error"></div>
+                </div>
+                <button class="btn-primary" onclick="calculateAge()">Calculate Age</button>
+                <div id="age-result"></div>
+            </div>
+
+            <!-- BMI Calculator -->
+            <div class="tab-content" id="bmi-tab">
+                <h2 class="result-title">BMI Calculator</h2>
+                <div class="unit-toggle">
+                    <button class="unit-option active" onclick="toggleBMIUnit('metric')">Metric</button>
+                    <button class="unit-option" onclick="toggleBMIUnit('imperial')">Imperial</button>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" id="weight-label">Weight (kg)</label>
+                    <input type="number" class="form-input" id="weight" placeholder="Enter weight">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" id="height-label">Height (cm)</label>
+                    <input type="number" class="form-input" id="height" placeholder="Enter height">
+                    <div class="error" id="bmi-error"></div>
+                </div>
+                
+                <button class="btn-primary" onclick="calculateBMI()">Calculate BMI</button>
+                <div id="bmi-result"></div>
+            </div>
+        </div>
+    </div>
+
+<script src="script.js"></script>
+</body>
+</html>
